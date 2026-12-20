@@ -1624,13 +1624,13 @@ img.flag{object-fit:contain;background:none;border:0;border-radius:0}
 <div class="toast" id="toast" role="status"></div>
 <div class="updbar" id="updBar" role="status" hidden><span><b>A newer version of the Patrol Builder is available.</b></span><span class="updacts"><button class="btn" type="button" id="updBtn">Refresh now</button><button class="btn ghost" type="button" id="updLater">Later</button></span></div>
 
-<link rel="stylesheet" href="campaign.css?v=2026-11-25.120">
-<script src="campaign-rules.js?v=2026-11-25.120"></script>
-<script src="tales-rules.js?v=2026-11-25.120"></script>
-<script src="tales.js?v=2026-11-25.120"></script>
-<script src="mhuddball-rules.js?v=2026-11-25.120"></script>
-<script src="mhuddball.js?v=2026-11-25.120"></script>
-<script src="campaign.js?v=2026-11-25.120"></script>
+<link rel="stylesheet" href="campaign.css?v=2026-12-20.121">
+<script src="campaign-rules.js?v=2026-12-20.121"></script>
+<script src="tales-rules.js?v=2026-12-20.121"></script>
+<script src="tales.js?v=2026-12-20.121"></script>
+<script src="mhuddball-rules.js?v=2026-12-20.121"></script>
+<script src="mhuddball.js?v=2026-12-20.121"></script>
+<script src="campaign.js?v=2026-12-20.121"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
@@ -1954,7 +1954,7 @@ function statBlock(u){
   if (u.crew){ const c=u.crew; h += `<div class="scroll"><table class="stats"><thead><tr><th>Crew</th><th>${stl("Sk")}</th><th>${stl("T")}</th><th>${stl("D")}</th><th>Break</th><th>${stl("MA")}</th></tr></thead><tbody><tr><td>${c.crew}</td><td>${c.sk}</td><td>${c.t}</td><td>${c.d}</td><td>${esc(c.brk)}</td><td>${esc(c.ma)}</td></tr></tbody></table></div>`; }
   if (u.vehicle){ const v=u.vehicle; h += `<div class="scroll"><table class="stats"><thead><tr><th>Crew</th><th>Activation</th><th>${stl("Sk")}</th><th>${stl("MA")}</th>${v.t?`<th>${stl("T")}</th>`:""}</tr></thead><tbody><tr><td>${v.crew}</td><td class="t">${esc(v.activation)}</td><td>${v.sk}</td><td>${esc(v.ma)}</td>${v.t?`<td>${v.t}</td>`:""}</tr></tbody></table></div>`; }
   if (u.weapons){ h += `<div class="scroll"><table class="stats"><thead><tr><th>Weapon</th><th>${stl("Rn")}</th><th>${stl("Arc")}</th><th>Abilities</th></tr></thead><tbody>${u.weapons.map(w=>`<tr><td class="t">${esc(w.name)}</td><td>${esc(w.rn)}</td><td>${esc(w.arc)}</td><td class="t">${tips(splitList(w.abilities||w.type||""))}</td></tr>`).join("")}</tbody></table></div>`; }
-  if (u.abilities && u.abilities.length) h += `<p class="hint" style="margin:4px 0">Abilities: ${tips(u.abilities)}</p>`;
+  if (u.abilities && u.abilities.length) h += `<div class="scroll"><table class="stats"><thead><tr><th>Abilities</th></tr></thead><tbody><tr><td class="t">${tips(u.abilities)}</td></tr></tbody></table></div>`;
   if (u.armor){ const a=u.armor; h += `<div class="scroll"><table class="stats"><thead><tr><th colspan="2">Locations: ${esc(a.locations)}</th></tr></thead><tbody><tr><td class="t"><b>Front</b></td><td>${esc(a.front)}</td></tr><tr><td class="t"><b>Side</b></td><td>${esc(a.side)}</td></tr><tr><td class="t"><b>Rear</b></td><td>${esc(a.rear)}</td></tr></tbody></table></div>`; }
   return h;
 }
@@ -4059,7 +4059,7 @@ function mmFacCycle(){
     ico.style.setProperty("--mmdur", (n*1.2).toFixed(1)+"s"); /* 1.2 s per faction colour (v.56, user: faster; was 3 s) */ ico.classList.add("cyc");
   }catch(error){}
 }
-const APP_VERSION = "2026-11-25.120";
+const APP_VERSION = "2026-12-20.121";
 let updDismissed = false, updVersion = null;
 function checkForUpdate(){
   if (updDismissed || !/^https?:$/.test(location.protocol) || document.hidden) return;
